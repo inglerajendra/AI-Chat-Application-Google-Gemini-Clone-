@@ -1,16 +1,177 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
+:root,
+[data-theme="light"] {
+  --bg-app: #ffffff;
+  --bg-sidebar: #f0f4f9;
+  --bg-surface: #f0f4f9;
+  --bg-surface-hover: #dfe4ea;
+  --bg-surface-elevated: #ffffff;
+  --bg-new-chat: #e6eaf1;
+  --bg-new-chat-hover: #d8dee9;
+  --bg-active-entry: #e2e6eb;
+  --bg-input: #f0f4f9;
+  --bg-user-bubble: #f0f4f9;
+  --bg-card-icon: #ffffff;
+  --bg-code: #f0f4f9;
+  --bg-chip: #ffffff;
+  --bg-dropdown: #ffffff;
+
+  --text-primary: #1f1f1f;
+  --text-secondary: #444746;
+  --text-muted: #585858;
+  --text-subtle: #6e7377;
+  --text-greeting: #c4c7c5;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #e3e7ed;
+  --border-default: #dfe4ea;
+  --border-strong: #c4c7c5;
+
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  --accent-primary: #4b90ff;
+  --accent-hover: #3a7be0;
+  --accent-soft: #e8f0fe;
+  --accent-soft-text: #1a56db;
+  --accent-border: #4b90ff;
+
+  --info-bg: #e8f0fe;
+  --info-text: #1967d2;
+
+  --danger-bg: #fce8e6;
+  --danger-border: #f5c2c0;
+  --danger-text: #a50e0e;
+  --danger-solid: #d93025;
+  --danger-solid-hover: #b3261e;
+
+  --voice-bar-bg: #fef3f2;
+  --voice-bar-border: #f5c2c0;
+  --voice-bar-text: #3c4043;
+
+  --doc-pdf-bg: #d93025;
+  --doc-text-bg: #188038;
+
+  --loader-edge: #9ed7ff;
+  --loader-mid: #f0f4f9;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #c4c7c5;
+  --scrollbar-thumb-hover: #9aa0a6;
+
+  --icon-filter: none;
+}
+
+[data-theme="dark"] {
+  --bg-app: #131314;
+  --bg-sidebar: #1e1f20;
+  --bg-surface: #1e1f20;
+  --bg-surface-hover: #2d2f31;
+  --bg-surface-elevated: #282a2c;
+  --bg-new-chat: #282a2c;
+  --bg-new-chat-hover: #333537;
+  --bg-active-entry: #2d2f31;
+  --bg-input: #1e1f20;
+  --bg-user-bubble: #282a2c;
+  --bg-card-icon: #2d2f31;
+  --bg-code: #232527;
+  --bg-chip: #282a2c;
+  --bg-dropdown: #232527;
+
+  --text-primary: #e3e3e3;
+  --text-secondary: #c4c7c5;
+  --text-muted: #a8abb0;
+  --text-subtle: #8e918f;
+  --text-greeting: #5a5d60;
+  --text-on-accent: #0f172a;
+
+  --border-subtle: #2d2f31;
+  --border-default: #37393b;
+  --border-strong: #4e5054;
+
+  --shadow-dropdown: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  --accent-primary: #7cacf8;
+  --accent-hover: #a8c7fa;
+  --accent-soft: rgba(124, 172, 248, 0.16);
+  --accent-soft-text: #a8c7fa;
+  --accent-border: #7cacf8;
+
+  --info-bg: rgba(124, 172, 248, 0.16);
+  --info-text: #a8c7fa;
+
+  --danger-bg: rgba(242, 139, 130, 0.14);
+  --danger-border: rgba(242, 139, 130, 0.4);
+  --danger-text: #f28b82;
+  --danger-solid: #e05d52;
+  --danger-solid-hover: #c5483d;
+
+  --voice-bar-bg: rgba(242, 139, 130, 0.12);
+  --voice-bar-border: rgba(242, 139, 130, 0.35);
+  --voice-bar-text: #e3e3e3;
+
+  --doc-pdf-bg: #c53929;
+  --doc-text-bg: #2e8b57;
+
+  --loader-edge: #243b55;
+  --loader-mid: #3a5d82;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #444746;
+  --scrollbar-thumb-hover: #5f6368;
+
+  --icon-filter: brightness(0) invert(0.86);
+}
+
 * {
-  padding: 0%;
-  margin: 0%;
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
-  font-family: Outfit;
+  font-family: Outfit, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Global scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 #root {
   min-height: 100vh;
   display: flex;
-  animation: fadeIn 1.5s ease-in-out 0s 1 normal forwards;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  animation: fadeIn 0.6s ease-in-out 0s 1 normal forwards;
+}
+
+.themed-icon {
+  filter: var(--icon-filter);
+  transition: filter 0.2s ease;
 }
 
 @keyframes fadeIn {
@@ -18,7 +179,7 @@
     opacity: 0;
   }
   100% {
-    opacity: 2;
+    opacity: 1;
     transform: translateY(0);
   }
 }
